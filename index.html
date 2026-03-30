@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Upskilling Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0f1117;
+      --surface:   #1a1d27;
+      --surface2:  #222536;
+      --border:    #2e3248;
+      --purple:    #6c63ff;
+      --teal:      #00d4aa;
+      --coral:     #ff6b6b;
+      --gold:      #ffd166;
+      --blue:      #4a9eff;
+      --text:      #e8eaf0;
+      --muted:     #8b90a7;
+      /* tag pill colors */
+      --tag-free:      #22c55e;
+      --tag-paid:      #ef4444;
+      --tag-essential: #6c63ff;
+      --tag-high:      #ffd166;
+      --tag-video:     #ff6b6b;
+      --tag-paper:     #8b90a7;
+      --tag-code:      #00d4aa;
+      --tag-book:      #a78bfa;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 17, 23, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-inner::-webkit-scrollbar { display: none; }
+    .nav-inner a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 14px 10px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-inner a:hover { color: var(--text); border-bottom-color: var(--purple); }
+
+    /* ── LAYOUT ──────────────────────────────────────────── */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── HERO ────────────────────────────────────────────── */
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--purple) 0%, var(--teal) 50%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+    .meta-pills {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .meta-pill {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ── SECTION ─────────────────────────────────────────── */
+    .chapter {
+      margin-bottom: 64px;
+    }
+    .chapter-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .chapter-badge {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: #0f1117;
+    }
+    .badge-purple { background: var(--purple); }
+    .badge-teal   { background: var(--teal); }
+    .badge-coral  { background: var(--coral); }
+    .badge-gold   { background: var(--gold); }
+    .badge-blue   { background: var(--blue); }
+    .badge-hf     { background: linear-gradient(135deg, var(--purple), var(--teal)); }
+
+    .chapter-title h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .chapter-title p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.5;
+    }
+
+    /* ── TOPICS ──────────────────────────────────────────── */
+    .topics {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+    .topics h3 {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .topics p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── RESOURCE CARDS ──────────────────────────────────── */
+    .resources-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .card:hover {
+      border-color: var(--purple);
+      background: var(--surface2);
+    }
+    .card-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .card-body { flex: 1; min-width: 0; }
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .card-desc {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+    }
+    .tag-free      { background: rgba(34,197,94,0.15);   color: var(--tag-free); }
+    .tag-paid      { background: rgba(239,68,68,0.15);   color: var(--tag-paid); }
+    .tag-essential { background: rgba(108,99,255,0.2);   color: var(--tag-essential); }
+    .tag-high      { background: rgba(255,209,102,0.15); color: var(--tag-high); }
+    .tag-video     { background: rgba(255,107,107,0.15); color: var(--tag-video); }
+    .tag-paper     { background: rgba(139,144,167,0.15); color: var(--tag-paper); }
+    .tag-code      { background: rgba(0,212,170,0.15);   color: var(--tag-code); }
+    .tag-book      { background: rgba(167,139,250,0.15); color: var(--tag-book); }
+
+    /* ── OPTIONAL DEEP DIVE ──────────────────────────────── */
+    .deep-dive {
+      border-left: 3px solid var(--gold);
+      background: rgba(255,209,102,0.04);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .deep-dive-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .deep-dive-pill {
+      background: rgba(255,209,102,0.15);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .deep-dive-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .deep-dive .resources-grid { margin-bottom: 0; }
+    .deep-dive .card { background: var(--bg); }
+    .deep-dive .card:hover { background: var(--surface); }
+
+    /* ── PROJECT CARD ────────────────────────────────────── */
+    .project-card {
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      background: var(--surface);
+      margin-bottom: 0;
+    }
+    .project-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .project-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(0,212,170,0.15);
+      color: var(--teal);
+    }
+    .project-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .project-card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── SECTION DIVIDER ─────────────────────────────────── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin: 28px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── CH5 SUB-PARTS ───────────────────────────────────── */
+    .sub-part {
+      margin-bottom: 32px;
+    }
+    .sub-part-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+    .sub-part-sub {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 16px 0 8px;
+    }
+    .sub-part-topics {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    /* ── CAPSTONE ────────────────────────────────────────── */
+    .capstone-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .capstone-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1px;
+      background: linear-gradient(135deg, var(--purple), var(--teal), var(--gold));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+    .capstone-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, var(--purple), var(--teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .capstone-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--purple), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 1px;
+    }
+    .step-body { flex: 1; }
+    .step-name {
+      font-weight: 600;
+      font-size: 0.93rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .step-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .stretch-goal {
+      margin-top: 20px;
+      background: rgba(255,209,102,0.06);
+      border: 1px solid rgba(255,209,102,0.2);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .stretch-star { font-size: 1.3rem; flex-shrink: 0; }
+    .stretch-body { font-size: 0.87rem; color: var(--muted); line-height: 1.55; }
+    .stretch-body strong { color: var(--gold); }
+
+    /* ── QUICK REF TABLE ─────────────────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    thead tr {
+      background: var(--surface2);
+    }
+    th {
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+    th:hover { color: var(--text); }
+    th .sort-arrow { margin-left: 4px; opacity: 0.4; }
+    th.sorted .sort-arrow { opacity: 1; color: var(--purple); }
+    td {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+    tr:hover td { background: var(--surface); }
+    td a {
+      color: var(--purple);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    td a:hover { color: var(--teal); text-decoration: underline; }
+    .priority-essential { color: var(--tag-essential); font-weight: 600; }
+    .priority-high      { color: var(--tag-high);      font-weight: 600; }
+
+    /* ── STAYING CURRENT ─────────────────────────────────── */
+    .current-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .current-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .current-card h4 {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .current-card p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .current-card a { color: var(--purple); text-decoration: none; }
+    .current-card a:hover { color: var(--teal); }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* ── UTILITY ─────────────────────────────────────────── */
+    .mt-20 { margin-top: 20px; }
+    .mb-20 { margin-bottom: 20px; }
+    .section-gap { margin-bottom: 80px; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hf-tooling">HF Tooling</a>
+    <a href="#ch1">Ch 1</a>
+    <a href="#ch2">Ch 2</a>
+    <a href="#ch3">Ch 3</a>
+    <a href="#ch4">Ch 4</a>
+    <a href="#ch5">Ch 5</a>
+    <a href="#capstone">Capstone</a>
+    <a href="#quick-ref">Quick Ref</a>
+    <a href="#staying-current">Staying Current</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>AI Upskilling Roadmap</h1>
+    <p>A structured path from transformer foundations to production AI systems</p>
+    <div class="meta-pills">
+      <span class="meta-pill">5 Chapters</span>
+      <span class="meta-pill">Theory + Code</span>
+      <span class="meta-pill">1 Capstone</span>
+    </div>
+  </div>
+
+  <!-- ─── PROLOGUE: HF TOOLING ─────────────────────────────── -->
+  <div class="chapter section-gap" id="hf-tooling">
+    <div class="chapter-header">
+      <div class="chapter-badge badge-hf">HF</div>
+      <div class="chapter-title">
+        <h2>Foundational Tooling: Hugging Face Ecosystem</h2>
+        <p>Before Chapter 1, get your hands on the HF ecosystem. This is infrastructure for everything that follows.</p>
+      </div>
+    </div>
+
+    <div class="topics">
+      <h3>Core Topics</h3>
+      <p>transformers library (pipelines, model loading, tokenizers, inference) · datasets library · accelerate library · the Hub · peft (LoRA/QLoRA) · trl (RLHF/DPO)</p>
+    </div>
+
+    <div class="resources-grid">
+      <a class="card" href="https://huggingface.co/learn/llm-course" target="_blank" rel="noopener">
+        <span class="card-icon">🤗</span>
+        <div class="card-body">
+          <div class="card-title">HF LLM Course</div>
+          <div class="card-desc">The canonical free course, full stack from tokenization through fine-tuning, Colab notebooks throughout.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-essential">Essential</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://huggingface.co/learn/nlp-course" target="_blank" rel="noopener">
+        <span class="card-icon">📖</span>
+        <div class="card-body">
+          <div class="card-title">HF NLP Course</div>
+          <div class="card-desc">Covers the transformers library in depth with code.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-essential">Essential</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://github.com/huggingface/course" target="_blank" rel="noopener">
+        <span class="card-icon">💻</span>
+        <div class="card-body">
+          <div class="card-title">GitHub: huggingface/course</div>
+          <div class="card-desc">All course notebooks in one place.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-code">Code</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://www.oreilly.com/library/view/natural-language-processing/9781098136789/" target="_blank" rel="noopener">
+        <span class="card-icon">📗</span>
+        <div class="card-body">
+          <div class="card-title">Natural Language Processing with Transformers — Tunstall et al. (O'Reilly)</div>
+          <div class="card-desc">Written by HF employees, best book for practical HF usage.</div>
+          <div class="tags">
+            <span class="tag tag-paid">~$50</span>
+            <span class="tag tag-book">Book</span>
+            <span class="tag tag-essential">Essential</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-pill">Small Project</span>
+        <span class="project-title">Multi-task NLP Pipeline</span>
+      </div>
+      <p>Build a pipeline that runs sentiment analysis, NER, and summarization on any text input via HF pipelines. Swap models and compare outputs.</p>
+    </div>
+  </div>
+
+  <!-- ─── CHAPTER 1 ──────────────────────────────────────── -->
+  <div class="chapter section-gap" id="ch1">
+    <div class="chapter-header">
+      <div class="chapter-badge badge-purple">1</div>
+      <div class="chapter-title">
+        <h2>Transformer Foundations</h2>
+        <p>You understand RNNs. The problem: sequential computation, vanishing gradients, long-range dependency loss. Transformers solve all of this with attention. Everything in modern AI descends from this chapter.</p>
+      </div>
+    </div>
+
+    <div class="topics">
+      <h3>Core Topics</h3>
+      <p>Why attention? The RNN bottleneck · Query/Key/Value intuition (soft database lookup) · Scaled dot-product attention — why scale by √d_k · Multi-head attention · Layer norm (pre vs post-norm) · Feed-forward sublayer, residual connections · Positional encodings: sinusoidal → learned → RoPE · Encoder-only (BERT) vs decoder-only (GPT) vs encoder-decoder (T5)</p>
+    </div>
+
+    <div class="resources-grid">
+      <a class="card" href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">
+        <span class="card-icon">🎨</span>
+        <div class="card-body">
+          <div class="card-title">The Illustrated Transformer — Jay Alammar</div>
+          <div class="card-desc">The best visual introduction that exists. Read this first.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-essential">Essential</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank" rel="noopener">
+        <span class="card-icon">▶️</span>
+        <div class="card-body">
+          <div class="card-title">Karpathy — "Let's build GPT from scratch" (YouTube)</div>
+          <div class="card-desc">Builds character-level GPT in pure PyTorch explaining every line. Non-negotiable.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-essential">Essential</span>
+            <span class="tag tag-video">Video</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://github.com/karpathy/nanoGPT" target="_blank" rel="noopener">
+        <span class="card-icon">💻</span>
+        <div class="card-body">
+          <div class="card-title">GitHub: karpathy/nanoGPT</div>
+          <div class="card-desc">Companion repo to the Karpathy video. Your coding base for Chapter 1.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-essential">Essential</span>
+            <span class="tag tag-code">Code</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://sebastianraschka.com/blog/2023/self-attention-from-scratch.html" target="_blank" rel="noopener">
+        <span class="card-icon">🔬</span>
+        <div class="card-body">
+          <div class="card-title">Sebastian Raschka — "Self-Attention from Scratch"</div>
+          <div class="card-desc">Builds attention in NumPy then PyTorch.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-essential">Essential</span>
+            <span class="tag tag-code">Code</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener">
+        <span class="card-icon">🔭</span>
+        <div class="card-body">
+          <div class="card-title">Transformer Explainer (Interactive)</div>
+          <div class="card-desc">Trace a GPT-2 forward pass in your browser.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-essential">Essential</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">
+        <span class="card-icon">📄</span>
+        <div class="card-body">
+          <div class="card-title">Paper: Attention Is All You Need (2017)</div>
+          <div class="card-desc">Read after Alammar so you have intuition first.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-paper">Paper</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-pill">Optional Deep Dive</span>
+        <span class="deep-dive-label">For rigorous mathematical treatment</span>
+      </div>
+      <div class="resources-grid">
+        <a class="card" href="https://nlp.seas.harvard.edu/annotated-transformer/" target="_blank" rel="noopener">
+          <span class="card-icon">📝</span>
+          <div class="card-body">
+            <div class="card-title">The Annotated Transformer — Harvard NLP</div>
+            <div class="card-desc">Original paper with every equation annotated with PyTorch.</div>
+            <div class="tags">
+              <span class="tag tag-free">Free</span>
+              <span class="tag tag-paper">Paper</span>
+              <span class="tag tag-code">Code</span>
+            </div>
+          </div>
+        </a>
+        <a class="card" href="https://www.youtube.com/playlist?list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ" target="_blank" rel="noopener">
+          <span class="card-icon">🎓</span>
+          <div class="card-body">
+            <div class="card-title">Stanford CS224N Lectures 8 & 9</div>
+            <div class="card-desc">Rigorous mathematical treatment of self-attention.</div>
+            <div class="tags">
+              <span class="tag tag-free">Free</span>
+              <span class="tag tag-video">Video</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-pill">Small Project</span>
+        <span class="project-title">Character-level GPT from scratch</span>
+      </div>
+      <p>Follow nanoGPT but type every line yourself. Train on Shakespeare. Inspect attention weights. Extend: swap sinusoidal for learned positional embeddings and measure the difference.</p>
+    </div>
+  </div>
+
+  <!-- ─── CHAPTER 2 ──────────────────────────────────────── -->
+  <div class="chapter section-gap" id="ch2">
+    <div class="chapter-header">
+      <div class="chapter-badge badge-teal">2</div>
+      <div class="chapter-title">
+        <h2>Modern LLM Architecture &amp; Training</h2>
+        <p>You understand the Transformer block. Now: how does it become GPT-4? This chapter covers the engineering decisions that separate "attention head" from "large language model."</p>
+      </div>
+    </div>
+
+    <div class="topics">
+      <h3>Core Topics</h3>
+      <p>Tokenization (BPE, SentencePiece, WordPiece) · Autoregressive pretraining, causal LM loss · RoPE · GQA/MQA for KV cache efficiency · SwiGLU activations · RMSNorm vs LayerNorm · Flash Attention · Chinchilla scaling laws · KV cache, sampling strategies (top-k, top-p, temperature, speculative decoding) · Distributed training: data/model/pipeline parallelism, ZeRO, mixed precision</p>
+    </div>
+
+    <div class="resources-grid">
+      <a class="card" href="https://www.youtube.com/watch?v=l8pRSuU81PU" target="_blank" rel="noopener">
+        <span class="card-icon">▶️</span>
+        <div class="card-body">
+          <div class="card-title">Karpathy — "Let's reproduce GPT-2 (124M)"</div>
+          <div class="card-desc">Production-grade training details — how to actually train a real LLM.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-essential">Essential</span>
+            <span class="tag tag-video">Video</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://lilianweng.github.io" target="_blank" rel="noopener">
+        <span class="card-icon">✍️</span>
+        <div class="card-body">
+          <div class="card-title">Lilian Weng's Blog</div>
+          <div class="card-desc">Best technical AI blog. Start with "Attention? Attention!" and "Large Language Model."</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-essential">Essential</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://www.manning.com/books/build-a-large-language-model-from-scratch" target="_blank" rel="noopener">
+        <span class="card-icon">📗</span>
+        <div class="card-body">
+          <div class="card-title">Build a Large Language Model From Scratch — Sebastian Raschka (Manning)</div>
+          <div class="card-desc">GPT-2 from scratch in PyTorch with Jupyter notebooks.</div>
+          <div class="tags">
+            <span class="tag tag-paid">~$40</span>
+            <span class="tag tag-book">Book</span>
+            <span class="tag tag-essential">Essential</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://wandb.ai/site/articles/training-llms/the-scaling-laws/" target="_blank" rel="noopener">
+        <span class="card-icon">📊</span>
+        <div class="card-body">
+          <div class="card-title">W&amp;B — Understanding Scaling Laws</div>
+          <div class="card-desc">Clear Chinchilla explanation with practical takeaways.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-high">High</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener">
+        <span class="card-icon">⚡</span>
+        <div class="card-body">
+          <div class="card-title">Paper: Flash Attention</div>
+          <div class="card-desc">Skim for intuition: reordering computation to minimize memory reads.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-paper">Paper</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-pill">Optional Deep Dive</span>
+        <span class="deep-dive-label">Foundational papers</span>
+      </div>
+      <div class="resources-grid">
+        <a class="card" href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">
+          <span class="card-icon">📄</span>
+          <div class="card-body">
+            <div class="card-title">Chinchilla Paper — Training Compute-Optimal LLMs</div>
+            <div class="card-desc">The paper that redefined how we think about compute/data tradeoffs.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-paper">Paper</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://arxiv.org/abs/2104.09864" target="_blank" rel="noopener">
+          <span class="card-icon">📄</span>
+          <div class="card-body">
+            <div class="card-title">RoFormer — RoPE Paper</div>
+            <div class="card-desc">Rotary Position Embedding — the positional encoding behind LLaMA, GPT-NeoX, and most modern LLMs.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-paper">Paper</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://arxiv.org/abs/2307.08691" target="_blank" rel="noopener">
+          <span class="card-icon">📄</span>
+          <div class="card-body">
+            <div class="card-title">Flash Attention 2</div>
+            <div class="card-desc">Further optimizations — parallelism across sequence length dimension.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-paper">Paper</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-pill">Small Project</span>
+        <span class="project-title">Modern GPT with architectural upgrades</span>
+      </div>
+      <p>Using nanoGPT as base, swap in RMSNorm, SwiGLU, and RoPE. Measure training stability vs vanilla Transformer from Chapter 1.</p>
+    </div>
+  </div>
+
+  <!-- ─── CHAPTER 3 ──────────────────────────────────────── -->
+  <div class="chapter section-gap" id="ch3">
+    <div class="chapter-header">
+      <div class="chapter-badge badge-coral">3</div>
+      <div class="chapter-title">
+        <h2>Fine-Tuning &amp; Alignment</h2>
+        <p>Pretraining gives you a text predictor. This chapter covers the techniques that turn it into a useful assistant — and the RL theory underneath. SFT → RLHF → DPO, with the plumbing exposed.</p>
+      </div>
+    </div>
+
+    <div class="topics">
+      <h3>Core Topics</h3>
+      <p>SFT: instruction tuning, dataset formats, chat templates · LoRA: low-rank weight approximation · QLoRA: quantized LoRA for consumer hardware · Reward modeling: preference pairs, Bradley-Terry model · RLHF: three-stage pipeline with PPO · KL penalty to prevent reward hacking · DPO: removes separate reward model, uses classification loss · Modern variants: GRPO (DeepSeek-R1), Constitutional AI/RLAIF, rejection sampling fine-tuning</p>
+    </div>
+
+    <div class="resources-grid">
+      <a class="card" href="https://cameronrwolfe.substack.com" target="_blank" rel="noopener">
+        <span class="card-icon">✍️</span>
+        <div class="card-body">
+          <div class="card-title">Cameron Wolfe's Substack</div>
+          <div class="card-desc">Best practitioner newsletter on LLM training — weekly, always has code.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-essential">Essential</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://www.philschmid.de/rl-with-llms-in-2025-dpo" target="_blank" rel="noopener">
+        <span class="card-icon">🔧</span>
+        <div class="card-body">
+          <div class="card-title">Phil Schmid — "How to align open LLMs in 2025 with DPO"</div>
+          <div class="card-desc">End-to-end DPO walkthrough with modern tooling.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-essential">Essential</span>
+            <span class="tag tag-code">Code</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://huggingface.co/blog/ariG23498/rlhf-to-dpo" target="_blank" rel="noopener">
+        <span class="card-icon">🤗</span>
+        <div class="card-body">
+          <div class="card-title">HF Blog — From RLHF to DPO</div>
+          <div class="card-desc">Conceptual walkthrough of the evolution from RLHF to DPO.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-high">High</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://huggingface.co/docs/trl" target="_blank" rel="noopener">
+        <span class="card-icon">💻</span>
+        <div class="card-body">
+          <div class="card-title">HF TRL Documentation</div>
+          <div class="card-desc">The library you'll use for SFT, RLHF, and DPO in practice.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-essential">Essential</span>
+            <span class="tag tag-code">Code</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://github.com/raghavc/LLM-RLHF-Tuning-with-PPO-and-DPO" target="_blank" rel="noopener">
+        <span class="card-icon">💻</span>
+        <div class="card-body">
+          <div class="card-title">GitHub: LLM-RLHF-Tuning-with-PPO-and-DPO</div>
+          <div class="card-desc">Reference implementation of full PPO and DPO pipelines.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-high">High</span>
+            <span class="tag tag-code">Code</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">
+        <span class="card-icon">📄</span>
+        <div class="card-body">
+          <div class="card-title">InstructGPT Paper</div>
+          <div class="card-desc">The original RLHF paper from OpenAI — where instruction tuning began.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-paper">Paper</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">
+        <span class="card-icon">📄</span>
+        <div class="card-body">
+          <div class="card-title">DPO Paper — Direct Preference Optimization</div>
+          <div class="card-desc">The paper that showed you don't need a separate reward model.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-paper">Paper</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-pill">Optional Deep Dive</span>
+        <span class="deep-dive-label">RL Theory foundations</span>
+      </div>
+      <div class="resources-grid">
+        <a class="card" href="https://www.youtube.com/playlist?list=PLqYmG7hTraZDVH599EItlEWsUOsJbAodm" target="_blank" rel="noopener">
+          <span class="card-icon">🎓</span>
+          <div class="card-body">
+            <div class="card-title">DeepMind × UCL Deep RL Lecture Series (2021)</div>
+            <div class="card-desc">MDP → DQN → AlphaGo → model-based RL. The most rigorous free RL course.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-video">Video</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://spinningup.openai.com" target="_blank" rel="noopener">
+          <span class="card-icon">🚀</span>
+          <div class="card-body">
+            <div class="card-title">OpenAI Spinning Up in Deep RL</div>
+            <div class="card-desc">PPO, SAC, TD3 PyTorch implementations with excellent explanations.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-code">Code</span></div>
+          </div>
+        </a>
+        <a class="card" href="http://incompleteideas.net/book/the-book-2nd.html" target="_blank" rel="noopener">
+          <span class="card-icon">📘</span>
+          <div class="card-body">
+            <div class="card-title">Sutton &amp; Barto — RL: An Introduction (free PDF)</div>
+            <div class="card-desc">The textbook. Chapter 1–6 covers everything you need for RLHF context.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-book">Book</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-pill">Small Project</span>
+        <span class="project-title">SFT + DPO pipeline</span>
+      </div>
+      <p>Fine-tune Llama 3.1 8B with QLoRA via peft, then run DPO with trl. Compare SFT-only vs SFT+DPO outputs behaviorally.</p>
+    </div>
+  </div>
+
+  <!-- ─── CHAPTER 4 ──────────────────────────────────────── -->
+  <div class="chapter section-gap" id="ch4">
+    <div class="chapter-header">
+      <div class="chapter-badge badge-gold">4</div>
+      <div class="chapter-title">
+        <h2>Agentic Systems in Practice</h2>
+        <p>You're already a heavy user of AI coding agents. This chapter gives you the architectural understanding of what's happening under the hood — and the skills to build and evaluate your own.</p>
+      </div>
+    </div>
+
+    <div class="topics">
+      <h3>Core Topics</h3>
+      <p>Planning-execution-evaluation loop, memory types, tool use · Chain-of-Thought, Tree of Thoughts, ReAct (Reasoning + Acting), reflection/self-critique · Single-agent loops, multi-agent architectures, orchestrators and subagents · Human-in-the-loop, Model Context Protocol (MCP) · LangGraph vs raw API calls · Failure modes: prompt injection, infinite loops, hallucination in action</p>
+    </div>
+
+    <div class="resources-grid">
+      <a class="card" href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">
+        <span class="card-icon">🤖</span>
+        <div class="card-body">
+          <div class="card-title">Anthropic — "Building Effective Agents"</div>
+          <div class="card-desc">Best practical guide for agent architecture. Mandatory reading.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-essential">Essential</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noopener">
+        <span class="card-icon">🕸</span>
+        <div class="card-body">
+          <div class="card-title">LangGraph Docs &amp; Tutorials</div>
+          <div class="card-desc">Best production-grade agent framework — stateful, graph-based agent orchestration.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-essential">Essential</span>
+            <span class="tag tag-code">Code</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://www.deeplearning.ai/short-courses/" target="_blank" rel="noopener">
+        <span class="card-icon">🎓</span>
+        <div class="card-body">
+          <div class="card-title">DeepLearning.AI Short Courses on Agents</div>
+          <div class="card-desc">"AI Agents in LangGraph", "Multi AI Agent Systems with crewAI", "Building Agentic RAG with LlamaIndex"</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-high">High</span>
+            <span class="tag tag-code">Code</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://github.com/openai/swarm" target="_blank" rel="noopener">
+        <span class="card-icon">💻</span>
+        <div class="card-body">
+          <div class="card-title">GitHub: openai/swarm</div>
+          <div class="card-desc">Educational multi-agent framework from OpenAI — minimal and readable.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-high">High</span>
+            <span class="tag tag-code">Code</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/" target="_blank" rel="noopener">
+        <span class="card-icon">📗</span>
+        <div class="card-body">
+          <div class="card-title">AI Engineering — Chip Huyen (O'Reilly, 2024)</div>
+          <div class="card-desc">Production ML systems, serving, evaluation, and the full engineering lifecycle.</div>
+          <div class="tags">
+            <span class="tag tag-paid">~$50</span>
+            <span class="tag tag-book">Book</span>
+            <span class="tag tag-high">High</span>
+          </div>
+        </div>
+      </a>
+      <a class="card" href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">
+        <span class="card-icon">📄</span>
+        <div class="card-body">
+          <div class="card-title">ReAct Paper</div>
+          <div class="card-desc">Synergizing Reasoning and Acting in Language Models — the paper that defined the pattern.</div>
+          <div class="tags">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-paper">Paper</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="deep-dive">
+      <div class="deep-dive-header">
+        <span class="deep-dive-pill">Optional Deep Dive</span>
+        <span class="deep-dive-label">Agent architecture survey papers</span>
+      </div>
+      <div class="resources-grid">
+        <a class="card" href="https://arxiv.org/abs/2404.11584" target="_blank" rel="noopener">
+          <span class="card-icon">📄</span>
+          <div class="card-body">
+            <div class="card-title">Survey: Landscape of Emerging AI Agent Architectures</div>
+            <div class="card-desc">Comprehensive taxonomy of agent patterns and multi-agent coordination.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-paper">Paper</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://arxiv.org/abs/2305.10601" target="_blank" rel="noopener">
+          <span class="card-icon">📄</span>
+          <div class="card-body">
+            <div class="card-title">Tree of Thoughts Paper</div>
+            <div class="card-desc">Deliberate problem solving with LLMs via tree search over reasoning steps.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-paper">Paper</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://arxiv.org/abs/2303.11366" target="_blank" rel="noopener">
+          <span class="card-icon">📄</span>
+          <div class="card-body">
+            <div class="card-title">Reflexion Paper</div>
+            <div class="card-desc">Language agents with verbal reinforcement learning via self-reflection.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-paper">Paper</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-header">
+        <span class="project-pill">Small Project</span>
+        <span class="project-title">Research agent</span>
+      </div>
+      <p>Build with raw API calls first (no frameworks), then rebuild in LangGraph. Compare development experience and controllability.</p>
+    </div>
+  </div>
+
+  <!-- ─── CHAPTER 5 ──────────────────────────────────────── -->
+  <div class="chapter section-gap" id="ch5">
+    <div class="chapter-header">
+      <div class="chapter-badge badge-blue">5</div>
+      <div class="chapter-title">
+        <h2>Beyond Language — Other Architectures &amp; Domains</h2>
+        <p>Transformers aren't the only game. Some problems require different inductive biases. This chapter expands your vocabulary across architectures that matter — and ones that might reshape the LLM space itself.</p>
+      </div>
+    </div>
+
+    <!-- Part A -->
+    <div class="sub-part">
+      <div class="section-label">Part A: Challenging the Transformer</div>
+
+      <div class="sub-part-sub">State Space Models &amp; Mamba</div>
+      <p class="sub-part-topics">Quadratic complexity problem · S4 mathematical foundation · Mamba selective SSMs · Mamba-2</p>
+      <div class="resources-grid">
+        <a class="card" href="https://www.maartengrootendorst.com/blog/mamba/" target="_blank" rel="noopener">
+          <span class="card-icon">📊</span>
+          <div class="card-body">
+            <div class="card-title">Visual Guide to Mamba</div>
+            <div class="card-desc">The clearest visual explanation of SSMs and why Mamba matters.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-essential">Essential</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://thegradient.pub/mamba-explained/" target="_blank" rel="noopener">
+          <span class="card-icon">📝</span>
+          <div class="card-body">
+            <div class="card-title">Mamba Explained — The Gradient</div>
+            <div class="card-desc">Technical deep dive into the selective state space mechanism.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-high">High</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://arxiv.org/abs/2312.00752" target="_blank" rel="noopener">
+          <span class="card-icon">📄</span>
+          <div class="card-body">
+            <div class="card-title">Mamba Paper</div>
+            <div class="card-desc">Linear-time sequence modeling with selective state spaces.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-paper">Paper</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://github.com/state-spaces/mamba" target="_blank" rel="noopener">
+          <span class="card-icon">💻</span>
+          <div class="card-body">
+            <div class="card-title">GitHub: state-spaces/mamba</div>
+            <div class="card-desc">Official Mamba implementation.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-code">Code</span></div>
+          </div>
+        </a>
+      </div>
+
+      <div class="sub-part-sub" style="margin-top:24px;">Mixture of Experts</div>
+      <p class="sub-part-topics">Sparse activation · routing/gating mechanisms · load balancing · Mixtral/DeepSeek architectures</p>
+      <div class="resources-grid">
+        <a class="card" href="https://huggingface.co/blog/moe" target="_blank" rel="noopener">
+          <span class="card-icon">🤗</span>
+          <div class="card-body">
+            <div class="card-title">HF Blog — Mixture of Experts Explained</div>
+            <div class="card-desc">How sparse MoE layers work and why they enable larger models at lower cost.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-high">High</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://arxiv.org/abs/2101.03961" target="_blank" rel="noopener">
+          <span class="card-icon">📄</span>
+          <div class="card-body">
+            <div class="card-title">Switch Transformer Paper</div>
+            <div class="card-desc">Scaling to trillion parameters with simple and efficient sparsity.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-paper">Paper</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Part B -->
+    <div class="sub-part">
+      <div class="section-label">Part B: Vision &amp; Multimodal</div>
+
+      <div class="sub-part-sub">Vision Transformers (ViT) &amp; CLIP</div>
+      <p class="sub-part-topics">Patch embeddings · CLS token · ViT vs CNNs at scale · CLIP contrastive alignment</p>
+      <div class="resources-grid">
+        <a class="card" href="https://theaisummer.com/vision-transformer/" target="_blank" rel="noopener">
+          <span class="card-icon">☀️</span>
+          <div class="card-body">
+            <div class="card-title">AI Summer — How Vision Transformers Work</div>
+            <div class="card-desc">Clear walkthrough of patch tokenization and ViT architecture.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-essential">Essential</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://www.datacamp.com/tutorial/vision-transformers" target="_blank" rel="noopener">
+          <span class="card-icon">🎓</span>
+          <div class="card-body">
+            <div class="card-title">DataCamp ViT Tutorial</div>
+            <div class="card-desc">Step-by-step implementation of a Vision Transformer in PyTorch.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-high">High</span><span class="tag tag-code">Code</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://github.com/lucidrains/vit-pytorch" target="_blank" rel="noopener">
+          <span class="card-icon">💻</span>
+          <div class="card-body">
+            <div class="card-title">GitHub: lucidrains/vit-pytorch</div>
+            <div class="card-desc">Clean PyTorch implementations of ViT and many variants.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-high">High</span><span class="tag tag-code">Code</span></div>
+          </div>
+        </a>
+      </div>
+
+      <div class="sub-part-sub" style="margin-top:24px;">Diffusion Models</div>
+      <p class="sub-part-topics">Forward/reverse process · DDPM · DDIM · latent diffusion</p>
+      <div class="resources-grid">
+        <a class="card" href="https://lilianweng.github.io/posts/2021-07-11-diffusion-models/" target="_blank" rel="noopener">
+          <span class="card-icon">✍️</span>
+          <div class="card-body">
+            <div class="card-title">Lilian Weng — What are Diffusion Models?</div>
+            <div class="card-desc">The definitive technical blog post on diffusion — math-complete but intuitive.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-essential">Essential</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://www.assemblyai.com/blog/diffusion-models-for-machine-learning-introduction" target="_blank" rel="noopener">
+          <span class="card-icon">📊</span>
+          <div class="card-body">
+            <div class="card-title">AssemblyAI Intro to Diffusion Models</div>
+            <div class="card-desc">Accessible introduction with code examples.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-high">High</span><span class="tag tag-code">Code</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://github.com/lucidrains/denoising-diffusion-pytorch" target="_blank" rel="noopener">
+          <span class="card-icon">💻</span>
+          <div class="card-body">
+            <div class="card-title">GitHub: lucidrains/denoising-diffusion-pytorch</div>
+            <div class="card-desc">Clean, minimal DDPM implementation in PyTorch.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-high">High</span><span class="tag tag-code">Code</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Part C -->
+    <div class="sub-part">
+      <div class="section-label">Part C: Graph Neural Networks</div>
+      <p class="sub-part-topics">Graphs as data (molecules, knowledge graphs, supply chains, code) · message passing framework · GCN/GAT/GraphSAGE · drug discovery / KG reasoning / recommender systems</p>
+      <div class="resources-grid">
+        <a class="card" href="https://cs224w.stanford.edu" target="_blank" rel="noopener">
+          <span class="card-icon">🎓</span>
+          <div class="card-body">
+            <div class="card-title">Stanford CS224W — Machine Learning with Graphs</div>
+            <div class="card-desc">The definitive course on GNNs — full lecture videos, slides, and assignments.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-essential">Essential</span><span class="tag tag-video">Video</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://distill.pub/2021/gnn-intro/" target="_blank" rel="noopener">
+          <span class="card-icon">🔬</span>
+          <div class="card-body">
+            <div class="card-title">distill.pub — A Gentle Introduction to Graph Neural Networks</div>
+            <div class="card-desc">Best interactive explainer for message passing and GNN mechanics.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-essential">Essential</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://pytorch-geometric.readthedocs.io" target="_blank" rel="noopener">
+          <span class="card-icon">💻</span>
+          <div class="card-body">
+            <div class="card-title">PyTorch Geometric Docs</div>
+            <div class="card-desc">The standard library for GNNs in PyTorch — GCN, GAT, GraphSAGE and more.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-high">High</span><span class="tag tag-code">Code</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://uvadlc-notebooks.readthedocs.io/en/latest/tutorial_notebooks/tutorial7/GNN_overview.html" target="_blank" rel="noopener">
+          <span class="card-icon">📓</span>
+          <div class="card-body">
+            <div class="card-title">UvA DL Tutorial 7: Graph Neural Networks</div>
+            <div class="card-desc">Hands-on GNN tutorial from the Amsterdam Deep Learning course.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-high">High</span><span class="tag tag-code">Code</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Part D -->
+    <div class="sub-part">
+      <div class="section-label">Part D: RL for Control</div>
+      <p class="sub-part-topics">Model-based vs model-free · DQN · policy gradients · AlphaGo/AlphaZero · diffusion policies for robotics</p>
+      <div class="resources-grid">
+        <a class="card" href="https://www.youtube.com/playlist?list=PLqYmG7hTraZDVH599EItlEWsUOsJbAodm" target="_blank" rel="noopener">
+          <span class="card-icon">🎓</span>
+          <div class="card-body">
+            <div class="card-title">DeepMind × UCL Deep RL Lecture Series (2021)</div>
+            <div class="card-desc">MDP → DQN → AlphaGo → model-based RL. The most rigorous free RL course available.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-essential">Essential</span><span class="tag tag-video">Video</span></div>
+          </div>
+        </a>
+        <a class="card" href="https://spinningup.openai.com" target="_blank" rel="noopener">
+          <span class="card-icon">🚀</span>
+          <div class="card-body">
+            <div class="card-title">OpenAI Spinning Up in Deep RL</div>
+            <div class="card-desc">PPO, SAC, TD3 PyTorch implementations with clear conceptual explanations.</div>
+            <div class="tags"><span class="tag tag-free">Free</span><span class="tag tag-high">High</span><span class="tag tag-code">Code</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CAPSTONE ───────────────────────────────────────── -->
+  <div class="chapter section-gap" id="capstone">
+    <h2 style="font-size:1.3rem; font-weight:700; margin-bottom:24px; color: var(--text);">Capstone Project</h2>
+    <div class="capstone-card">
+      <div class="capstone-title">Energy Sector Intelligence System</div>
+      <p class="capstone-desc">A domain-specific RAG + agentic system with a custom fine-tuned model. Ties every chapter together into something technically rigorous and professionally relevant.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-name">Data Pipeline</div>
+            <div class="step-desc">Energy sector corpus (regulatory filings, technical reports, earnings calls). Process with HF datasets.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-name">Fine-Tuned LLM</div>
+            <div class="step-desc">Llama 3.1 8B or Mistral 7B, SFT on domain instructions + DPO on preference pairs. QLoRA runs on M3 Pro.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-name">RAG System</div>
+            <div class="step-desc">Chunk, embed, store in FAISS or Qdrant, retrieve at inference.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <div class="step-name">Agentic Layer</div>
+            <div class="step-desc">ReAct-style agent in LangGraph: queries RAG, runs Python calculations, searches the web.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <div class="step-name">Evaluation</div>
+            <div class="step-desc">Faithfulness, task completion, domain accuracy. LLM-as-judge for subjective dimensions.</div>
+          </div>
+        </div>
+      </div>
+      <div class="stretch-goal">
+        <span class="stretch-star">★</span>
+        <div class="stretch-body">
+          <strong>Stretch Goal:</strong> GNN on a knowledge graph of energy sector entities (companies, assets, regulations), integrated as a retrieval tool for the agent.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── QUICK REF TABLE ───────────────────────────────── -->
+  <div class="chapter section-gap" id="quick-ref">
+    <h2 style="font-size:1.3rem; font-weight:700; margin-bottom:20px; color: var(--text);">Quick Reference</h2>
+    <div class="table-wrap">
+      <table id="ref-table">
+        <thead>
+          <tr>
+            <th data-col="0">Resource <span class="sort-arrow">↕</span></th>
+            <th data-col="1">Type <span class="sort-arrow">↕</span></th>
+            <th data-col="2">Cost <span class="sort-arrow">↕</span></th>
+            <th data-col="3" class="sorted">Priority <span class="sort-arrow">↓</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><a href="https://huggingface.co/learn/llm-course" target="_blank">HF LLM Course</a></td><td>Course + Code</td><td>Free</td><td><span class="priority-essential">Essential</span></td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" target="_blank">Karpathy "Let's build GPT"</a></td><td>Video + Code</td><td>Free</td><td><span class="priority-essential">Essential</span></td></tr>
+          <tr><td><a href="https://www.youtube.com/watch?v=l8pRSuU81PU" target="_blank">Karpathy "Let's reproduce GPT-2"</a></td><td>Video + Code</td><td>Free</td><td><span class="priority-essential">Essential</span></td></tr>
+          <tr><td><a href="https://jalammar.github.io/illustrated-transformer/" target="_blank">Illustrated Transformer</a></td><td>Article</td><td>Free</td><td><span class="priority-essential">Essential</span></td></tr>
+          <tr><td><a href="https://lilianweng.github.io" target="_blank">Lilian Weng's Blog</a></td><td>Articles</td><td>Free</td><td><span class="priority-essential">Essential</span></td></tr>
+          <tr><td><a href="https://cameronrwolfe.substack.com" target="_blank">Cameron Wolfe's Substack</a></td><td>Newsletter</td><td>Free</td><td><span class="priority-essential">Essential</span></td></tr>
+          <tr><td><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank">Anthropic — Building Effective Agents</a></td><td>Article</td><td>Free</td><td><span class="priority-essential">Essential</span></td></tr>
+          <tr><td><a href="https://github.com/karpathy/nanoGPT" target="_blank">nanoGPT</a></td><td>Code</td><td>Free</td><td><span class="priority-essential">Essential</span></td></tr>
+          <tr><td><a href="https://poloclub.github.io/transformer-explainer/" target="_blank">Transformer Explainer</a></td><td>Interactive</td><td>Free</td><td><span class="priority-essential">Essential</span></td></tr>
+          <tr><td><a href="https://cs224w.stanford.edu" target="_blank">Stanford CS224W</a></td><td>Course + Video</td><td>Free</td><td><span class="priority-high">High</span></td></tr>
+          <tr><td><a href="https://www.youtube.com/playlist?list=PLqYmG7hTraZDVH599EItlEWsUOsJbAodm" target="_blank">DeepMind × UCL Deep RL</a></td><td>Video</td><td>Free</td><td><span class="priority-high">High</span></td></tr>
+          <tr><td><a href="https://spinningup.openai.com" target="_blank">OpenAI Spinning Up</a></td><td>Tutorial + Code</td><td>Free</td><td><span class="priority-high">High</span></td></tr>
+          <tr><td><a href="https://pytorch-geometric.readthedocs.io" target="_blank">PyTorch Geometric</a></td><td>Library + Docs</td><td>Free</td><td><span class="priority-high">High</span></td></tr>
+          <tr><td><a href="https://distill.pub/2021/gnn-intro/" target="_blank">distill.pub GNN Intro</a></td><td>Interactive</td><td>Free</td><td><span class="priority-high">High</span></td></tr>
+          <tr><td><a href="https://www.maartengrootendorst.com/blog/mamba/" target="_blank">Visual Guide to Mamba</a></td><td>Article</td><td>Free</td><td><span class="priority-high">High</span></td></tr>
+          <tr><td><a href="https://langchain-ai.github.io/langgraph/" target="_blank">LangGraph</a></td><td>Docs + Code</td><td>Free</td><td><span class="priority-high">High</span></td></tr>
+          <tr><td><a href="https://www.manning.com/books/build-a-large-language-model-from-scratch" target="_blank">Build an LLM From Scratch — Raschka</a></td><td>Book</td><td>~$40</td><td><span class="priority-high">High</span></td></tr>
+          <tr><td><a href="https://www.oreilly.com/library/view/natural-language-processing/9781098136789/" target="_blank">NLP with Transformers — Tunstall et al.</a></td><td>Book</td><td>~$50</td><td><span class="priority-high">High</span></td></tr>
+          <tr><td><a href="https://www.oreilly.com/library/view/ai-engineering/9781098166298/" target="_blank">AI Engineering — Chip Huyen</a></td><td>Book</td><td>~$50</td><td><span class="priority-high">High</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ─── STAYING CURRENT ───────────────────────────────── -->
+  <div class="chapter section-gap" id="staying-current">
+    <h2 style="font-size:1.3rem; font-weight:700; margin-bottom:20px; color: var(--text);">Staying Current</h2>
+    <div class="current-grid">
+      <div class="current-card">
+        <h4><a href="https://arxiv.org/list/cs.LG/recent" target="_blank" rel="noopener">arXiv cs.LG / cs.CL</a></h4>
+        <p>Scan abstracts daily, read 2–3 papers per week in full.</p>
+      </div>
+      <div class="current-card">
+        <h4><a href="https://paperswithcode.com" target="_blank" rel="noopener">Papers With Code</a></h4>
+        <p>Every paper with code implementations and benchmarks. Best place to find SOTA.</p>
+      </div>
+      <div class="current-card">
+        <h4><a href="https://lilianweng.github.io" target="_blank" rel="noopener">Lilian Weng's Blog</a></h4>
+        <p>Posts every few months, always worth reading in full. Consistently the best technical writing in AI.</p>
+      </div>
+      <div class="current-card">
+        <h4><a href="https://cameronrwolfe.substack.com" target="_blank" rel="noopener">Cameron Wolfe's Substack</a></h4>
+        <p>Weekly, practitioner-level, always has code. Best newsletter for LLM training.</p>
+      </div>
+      <div class="current-card">
+        <h4><a href="https://thegradient.pub" target="_blank" rel="noopener">The Gradient</a></h4>
+        <p>Longer-form technical writing, high quality. Good for depth on emerging research directions.</p>
+      </div>
+      <div class="current-card">
+        <h4><a href="https://magazine.sebastianraschka.com" target="_blank" rel="noopener">Sebastian Raschka's Magazine</a></h4>
+        <p>Code-heavy, well-sourced, strong on LLM training. Bi-weekly, always practical.</p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  AI Upskilling Roadmap &mdash; Built for self-directed study
+</footer>
+
+<script>
+  // ── TABLE SORT ────────────────────────────────────────────
+  const table = document.getElementById('ref-table');
+  const priorityOrder = { 'Essential': 0, 'High': 1 };
+  let sortCol = 3;
+  let sortDir = 1; // 1 = asc text / priority asc; use -1 to reverse
+
+  function getCell(row, col) {
+    return row.cells[col].textContent.trim();
+  }
+
+  function sortTable(col) {
+    const tbody = table.querySelector('tbody');
+    const rows = Array.from(tbody.querySelectorAll('tr'));
+
+    if (col === sortCol) {
+      sortDir *= -1;
+    } else {
+      sortCol = col;
+      sortDir = 1;
+    }
+
+    rows.sort((a, b) => {
+      let va = getCell(a, col);
+      let vb = getCell(b, col);
+
+      if (col === 3) {
+        // Priority column — sort by defined order
+        const pa = priorityOrder[va] ?? 99;
+        const pb = priorityOrder[vb] ?? 99;
+        return (pa - pb) * sortDir;
+      }
+      return va.localeCompare(vb) * sortDir;
+    });
+
+    rows.forEach(r => tbody.appendChild(r));
+
+    // Update header styles
+    table.querySelectorAll('th').forEach((th, i) => {
+      th.classList.remove('sorted');
+      th.querySelector('.sort-arrow').textContent = '↕';
+    });
+    const activeTh = table.querySelectorAll('th')[col];
+    activeTh.classList.add('sorted');
+    activeTh.querySelector('.sort-arrow').textContent = sortDir === 1 ? '↓' : '↑';
+  }
+
+  table.querySelectorAll('th').forEach((th, i) => {
+    th.addEventListener('click', () => sortTable(i));
+  });
+</script>
+
+</body>
+</html>
